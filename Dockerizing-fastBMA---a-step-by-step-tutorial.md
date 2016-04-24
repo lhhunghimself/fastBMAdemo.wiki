@@ -125,7 +125,19 @@ Your output should be an edge list like this:
 
     history > myHistoryFile
     exit
-###Make your DockerFile
+###Make your DockerFile using the history file#
+
+After you exit the container, the changes to the container are not kept. However, because the new Makefile and fastBMA file were in the shared directory, those files are on your local machine. The final Dockerfile that resulted is at https://github.com/lhhunghimself/fastBMA/Dockerfile and is very similar to the history file that you saved.
+
+###Clean up Docker images#
+Don't forget to clean up the docker images by doing
+
+    Docker rmi fastbmampi
+    Docker rmi docker.io/ogrisel/openblas:latest
+
+
+
+ 
 
 
 
