@@ -1,6 +1,6 @@
 
 Welcome to the fastBMAdemo wiki!
-
+__
 ##Dockerizing fastBMA - a hands-on tutorial##
 
 ###Summary#
@@ -41,7 +41,37 @@ Let's list the images and check that the new image is built
 
 ![screen5](https://cloud.githubusercontent.com/assets/10456425/14765921/7d6b363e-09ac-11e6-9316-f9511b7ad3cb.png)
 
+###Run and log into the Docker container#
+Now we want to start up the Docker container, log into it, mount our local software directory so that it can be accessed from inside the container and then try to compile it. In doing so, we will figure out and add the necessary dependencies. To do this we type
 
+    docker run -ti --rm -v $PWD:/local fastbmampi /bin/bash
 
+-ti starts up an interactive terminal for us
+--rm cleans up after you quit the terminal
+-v $PWD:/local mounts the current directory (stored in the environment variable $PWD) to the mountpoint /local inside the container **NB some windows systems it seems that pwd without the $ sign is required**
+fastbmampi is the name of the container to run
+/bin/bash is the starting command so that we will start in a bash shell
+You should see this:
 
+![screen6](https://cloud.githubusercontent.com/assets/10456425/14766088/9f7f33be-09b2-11e6-80e2-b6b324175d68.png)
+
+###Update the container and install dependencies with apt-get#
+Now we are inside the container, logged in as root. The first thing to do is to update the image and then install some dependencies that we will need.
+
+    apt-get update -y && apt-get install -y libmpich-dev wget g++ nano
+
+The tools and dependencies are:
+g++ - c++ compiler
+nano - simple text editor (not strictly needed)
+wget - tool to fetch files from a url
+libmpich-dev - provides MPI headers and libraries needed by the MPI version of fastBMA
+
+###Compile libraries that are not provided by apt-get#
+Unfortunately fastBMA uses boost-MPI as a wrapper around the MPI routines for c++. Although this is available through apt-get - the packaged version DOES NOT work with mpich. The entire set of boost libraries must be compiled from source.
+
+First we
+
+    wget https://sourceforge.net/projects/boost/files/boost/1.57.0/boost_1_57_0.tar.bz2/download
+    tar -xjvf download
+    rm download -rf
 
