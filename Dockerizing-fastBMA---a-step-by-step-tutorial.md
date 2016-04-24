@@ -94,6 +94,11 @@ Let the system know where to find these libraries
     echo 'export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH' >> ~/.bashrc
     source ~/.bashrc
 
-###Change Makefile#
+###Adjust fastBMA Makefile#
+
+The Makefile for fastBMA was meant for a Fedora based Linux distro. The libraries are in slightly different places in Ubuntu. This is a very common situation when compiling between different Linux distros. The actual Makefile is pretty simple. Two object files are generated and then linked.
+
+
+
 
 
