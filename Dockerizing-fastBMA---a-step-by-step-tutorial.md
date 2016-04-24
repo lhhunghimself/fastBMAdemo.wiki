@@ -69,9 +69,31 @@ libmpich-dev - provides MPI headers and libraries needed by the MPI version of f
 ###Compile libraries that are not provided by apt-get#
 Unfortunately fastBMA uses boost-MPI as a wrapper around the MPI routines for c++. Although this is available through apt-get - the packaged version DOES NOT work with mpich. The entire set of boost libraries must be compiled from source.
 
-First we
+First we download and extract the source
 
     wget https://sourceforge.net/projects/boost/files/boost/1.57.0/boost_1_57_0.tar.bz2/download
     tar -xjvf download
     rm download -rf
+
+The we set up the compile 
+
+    cd boost_1_57_0
+    ./bootstrap.sh
+
+We then need to add a line to the configuraton file to tell it that we are using MPI
+
+    echo 'using mpi ;' >> project-config.jam
+
+Now we compile and install. The example uses -j8 to compile with 8 threads. Change this to the number of threads that are available to you. On Windows and MacOS, the VM running Docker is usually set to 1 thread. This can take a few minutes - time to get a coffee...
+
+    ./b2 -j8 -target=shared,static
+    ./b2 install
+
+Let the system know where to find these libraries
+    
+    echo 'export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH' >> ~/.bashrc
+    source ~/.bashrc
+
+###Change Makefile#
+
 
