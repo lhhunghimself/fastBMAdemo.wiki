@@ -71,9 +71,9 @@ Unfortunately fastBMA uses boost-MPI as a wrapper around the MPI routines for c+
 
 First we download and extract the source
 
-    wget https://sourceforge.net/projects/boost/files/boost/1.57.0/boost_1_57_0.tar.bz2/download
-    tar -xjvf download
-    rm download -rf
+    wget https://sourceforge.net/projects/boost/files/boost/1.57.0/boost_1_57_0.tar.bz2
+    tar -xjvf boost_1_57_0.tar.bz2
+    rm boost_1_57_0.tar.bz2 -rf
 
 The we set up the compile 
 
@@ -96,7 +96,37 @@ Let the system know where to find these libraries
 
 ###Adjust fastBMA Makefile#
 
-The Makefile for fastBMA was meant for a Fedora based Linux distro. The libraries are in slightly different places in Ubuntu. This is a very common situation when compiling between different Linux distros. The actual Makefile is pretty simple. Two object files are generated and then linked.
+    cd /local/fastBMAdemo/src
+    make clean; make USEMPI=1;
+
+This will give rise to an error because the openblas libraries are not in the same place as the machine where fastBMA was written. This is why we use Docker... 
+
+In this container the OpenBLAS libraries are at /opt/OpenBLAS/lib - so we need to add this to the Makefile. You can open the Makefile using "nano Makefile" and add "-L /opt/OpenBLAS/lib" to the end of the or use the following sed command
+
+    sed -i 's/LFLAGS=-L/LFLAGS=-L \/opt\/OpenBLAS\/lib -L /' Makefile
+
+Now the file should link
+
+    make USEMPI=1;
+
+Move the binary to a place where bash knows to find it
+
+    cp fastBMA /usr/local/bin/
+
+Test it with the provided script
+
+    ./run_fastBMAMPI
+
+Your output should be an edge list like this:
+
+![screen7](https://cloud.githubusercontent.com/assets/10456425/14766379/19d40d02-09bc-11e6-8437-9db91469e559.png)
+
+###Save the history file and exit#
+
+    history > myHistoryFile
+    exit
+###Make your DockerFile
+
 
 
 
